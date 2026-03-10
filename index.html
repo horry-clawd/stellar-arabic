@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stellar Arabic — Stars the Astronomers Named</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1a2035',
+                            900: '#0f1423',
+                            950: '#070a13',
+                        },
+                        amber: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'sans-serif'],
+                        arabic: ['system-ui', '-apple-system', 'serif'],
+                        serif: ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070a13;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star-card {
+            background: rgba(15, 20, 35, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        @media (hover: hover) {
+            .star-card:hover {
+                border-color: rgba(251, 191, 36, 0.5);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(251, 191, 36, 0.1);
+            }
+        }
+        
+        .star-card:active {
+            border-color: rgba(251, 191, 36, 0.8);
+            transform: scale(0.98);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #fbbf24;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+        }
+
+        .pulse-anim {
+            animation: pulse-border 1.2s ease-out;
+        }
+
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.8); }
+            100% { box-shadow: 0 0 0 20px rgba(251, 191, 36, 0); }
+        }
+    </style>
+</head>
+<body class="selection:bg-amber-500 selection:text-navy-950">
+    <canvas id="starfield"></canvas>
+
+    <main class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+        <header class="text-center mb-24 mt-8">
+            <div class="inline-block mb-4 p-3 rounded-full bg-amber-500/10 border border-amber-500/20">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-amber-400 mb-6 drop-shadow-md">
+                Stellar Arabic
+            </h1>
+            <p class="text-lg md:text-xl font-light text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                An interactive explorer of the stars named by medieval Arabic astronomers. Tap a star to hear its frequency and see it resonate across the heavens.
+            </p>
+        </header>
+
+        <section class="mb-32">
+            <div class="flex items-center justify-center mb-12">
+                <div class="h-px bg-amber-500/20 w-16 md:w-32"></div>
+                <h2 class="text-2xl md:text-3xl font-serif text-amber-300 mx-6 text-center">The Constellations</h2>
+                <div class="h-px bg-amber-500/20 w-16 md:w-32"></div>
+            </div>
+            <div id="stars-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+                <!-- Stars injected here by JS -->
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto mb-24">
+            <div class="flex items-center justify-center mb-16">
+                <div class="h-px bg-amber-500/20 w-16 md:w-32"></div>
+                <h2 class="text-2xl md:text-3xl font-serif text-amber-300 mx-6 text-center">Golden Age of Arabic Astronomy</h2>
+                <div class="h-px bg-amber-500/20 w-16 md:w-32"></div>
+            </div>
+            <div class="relative border-l-2 border-amber-500/20 pl-8 ml-4 md:ml-8 space-y-12">
+                <div class="timeline-item relative">
+                    <span class="text-amber-500/80 font-mono text-sm block mb-1">c. 780–850</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-100 mb-2">Al-Khwarizmi</h3>
+                    <p class="text-gray-400 leading-relaxed">Compiled the Zij al-Sindhind, astronomical tables detailing the movements of the sun, moon, and five planets known at the time.</p>
+                </div>
+                <div class="timeline-item relative">
+                    <span class="text-amber-500/80 font-mono text-sm block mb-1">c. 858–929</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-100 mb-2">Al-Battani</h3>
+                    <p class="text-gray-400 leading-relaxed">Refined the values for the length of the year and the seasons. His observations of solar and lunar eclipses were highly accurate and used centuries later.</p>
+                </div>
+                <div class="timeline-item relative">
+                    <span class="text-amber-500/80 font-mono text-sm block mb-1">903–986</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-100 mb-2">Abd al-Rahman al-Sufi</h3>
+                    <p class="text-gray-400 leading-relaxed">Author of the <em>Book of Fixed Stars</em> (964), updating Ptolemy's Almagest. He provided Arabic names, magnitudes, and illustrations for the constellations, cementing the names we use today.</p>
+                </div>
+                <div class="timeline-item relative">
+                    <span class="text-amber-500/80 font-mono text-sm block mb-1">973–1050</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-100 mb-2">Al-Biruni</h3>
+                    <p class="text-gray-400 leading-relaxed">Extensively discussed the rotation of the Earth on its axis and determined the Earth's radius with remarkable precision using innovative trigonometry.</p>
+                </div>
+                <div class="timeline-item relative">
+                    <span class="text-amber-500/80 font-mono text-sm block mb-1">1394–1449</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-100 mb-2">Ulugh Beg</h3>
+                    <p class="text-gray-400 leading-relaxed">Built a massive observatory in Samarkand and compiled the <em>Zij-i Sultani</em>, a catalog of 1,018 stars, the most extensive and accurate since Ptolemy's era.</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="mt-20 pb-8 text-center text-gray-500 text-sm border-t border-gray-800 pt-8">
+            <p>Designed for the stars. Best experienced with sound enabled.</p>
+        </footer>
+    </main>
+
+    <script>
+        const starsData = [
+            { english: "Aldebaran", arabic: "الدبران", arabicPronunciation: "ad-Dabarān", meaning: "The Follower", constellation: "Taurus", mag: 0.87 },
+            { english: "Betelgeuse", arabic: "يد الجوزاء", arabicPronunciation: "Yad al-Jauzā'", meaning: "Hand of the Central One", constellation: "Orion", mag: 0.42 },
+            { english: "Rigel", arabic: "رجل الجوزاء", arabicPronunciation: "Rijl al-Jauzā'", meaning: "Foot of the Central One", constellation: "Orion", mag: 0.13 },
+            { english: "Altair", arabic: "الطائر", arabicPronunciation: "an-Nisr aṭ-Ṭā'ir", meaning: "The Flying One", constellation: "Aquila", mag: 0.77 },
+            { english: "Deneb", arabic: "ذنب الدجاجة", arabicPronunciation: "Dhanab ad-Dajājah", meaning: "Tail of the Hen", constellation: "Cygnus", mag: 1.25 },
+            { english: "Vega", arabic: "الواقع", arabicPronunciation: "an-Nisr al-Wāqi‘", meaning: "The Falling/Landing", constellation: "Lyra", mag: 0.03 },
+            { english: "Fomalhaut", arabic: "فم الحوت", arabicPronunciation: "Fum al-Ḥūt", meaning: "Mouth of the Fish", constellation: "Piscis Austrinus", mag: 1.16 },
+            { english: "Achernar", arabic: "آخر النهر", arabicPronunciation: "Ākhir an-Nahr", meaning: "End of the River", constellation: "Eridanus", mag: 0.46 },
+            { english: "Algol", arabic: "رأس الغول", arabicPronunciation: "Ra's al-Ghūl", meaning: "Head of the Demon", constellation: "Perseus", mag: 2.12 },
+            { english: "Thuban", arabic: "الثعبان", arabicPronunciation: "ath-Thu‘bān", meaning: "The Serpent", constellation: "Draco", mag: 3.67 },
+            { english: "Zubenelgenubi", arabic: "الزبن الجنوبي", arabicPronunciation: "az-Zuban al-Janūbiyy", meaning: "Southern Claw", constellation: "Libra", mag: 2.75 },
+            { english: "Rasalhague", arabic: "رأس الحواء", arabicPronunciation: "Ra's al-Ḥawwā'", meaning: "Head of the Serpent Bearer", constellation: "Ophiuchus", mag: 2.07 },
+            { english: "Markab", arabic: "مركب", arabicPronunciation: "Markab", meaning: "The Saddle", constellation: "Pegasus", mag: 2.49 },
+            { english: "Scheat", arabic: "ساق", arabicPronunciation: "Sāq", meaning: "The Shin", constellation: "Pegasus", mag: 2.42 },
+            { english: "Mirfak", arabic: "المرفق", arabicPronunciation: "al-Mirfaq", meaning: "The Elbow", constellation: "Perseus", mag: 1.79 },
+            { english: "Algenib", arabic: "الجنب", arabicPronunciation: "al-Janb", meaning: "The Side/Flank", constellation: "Pegasus", mag: 2.83 },
+            { english: "Dubhe", arabic: "ظهر الدب الأكبر", arabicPronunciation: "Ẓahr ad-Dubb al-Akbar", meaning: "Back of the Great Bear", constellation: "Ursa Major", mag: 1.79 },
+            { english: "Mizar", arabic: "المئزر", arabicPronunciation: "al-Mi'zar", meaning: "The Girdle/Waistband", constellation: "Ursa Major", mag: 2.04 },
+            { english: "Alcor", arabic: "الخوار", arabicPronunciation: "al-Khawwār", meaning: "The Faint One", constellation: "Ursa Major", mag: 3.99 },
+            { english: "Nashira", arabic: "نشرة", arabicPronunciation: "Sa'd Nāshirah", meaning: "Bearer of Good News", constellation: "Capricornus", mag: 3.67 }
+        ];
+
+        // --- UI Rendering ---
+        const container = document.getElementById('stars-container');
+        starsData.forEach((star, index) => {
+            const card = document.createElement('div');
+            card.className = 'star-card rounded-2xl p-6 flex flex-col h-full relative overflow-hidden group';
+            
+            // Decorative star in corner
+            const decor = document.createElement('div');
+            decor.className = 'absolute -top-4 -right-4 p-4 opacity-5 group-hover:opacity-20 transition-opacity duration-500 text-amber-300 pointer-events-none';
+            decor.innerHTML = `<svg width="80" height="80" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>`;
+            card.appendChild(decor);
+
+            card.innerHTML += `
+                <div class="mb-5 z-10">
+                    <h3 class="text-2xl font-serif font-bold text-amber-400 mb-1 tracking-wide">${star.english}</h3>
+                    <div class="flex flex-col items-end mt-2 mb-1">
+                        <p class="text-xl text-gray-200 font-arabic leading-relaxed" dir="rtl">${star.arabic}</p>
+                        <p class="text-xs text-gray-500 italic">${star.arabicPronunciation}</p>
+                    </div>
+                </div>
+                <div class="mt-auto pt-4 border-t border-gray-700/50 z-10">
+                    <p class="text-white font-medium text-sm mb-2 opacity-90">"${star.meaning}"</p>
+                    <div class="flex justify-between items-center text-sm text-gray-400">
+                        <span class="flex items-center gap-1">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19 19L12 12"></path><path d="M5 5L12 12"></path></svg>
+                            ${star.constellation}
+                        </span>
+                        <span class="bg-navy-950 px-2.5 py-1 rounded-md text-amber-200/90 text-xs font-mono border border-amber-500/20 shadow-inner">Mag: ${star.mag}</span>
+                    </div>
+                </div>
+            `;
+            
+            // Interaction handler (debounced for touch + click on mobile)
+            let lastTap = 0;
+            const interactHandler = (e) => {
+                const now = Date.now();
+                if (now - lastTap < 300) return; // Prevent double trigger
+                lastTap = now;
+                triggerStarPulse(star, index, e);
+            };
+            
+            // Both handlers per iOS Safari requirements
+            card.addEventListener('click', interactHandler);
+            card.addEventListener('touchend', interactHandler);
+            
+            container.appendChild(card);
+        });
+
+        // --- Web Audio Setup ---
+        let audioCtx;
+        let masterGain;
+        let delayNode;
+        
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.8;
+                masterGain.connect(audioCtx.destination);
+                
+                // Slight reverb/delay effect
+                delayNode = audioCtx.createDelay();
+                delayNode.delayTime.value = 0.3; 
+                
+                const feedbackGain = audioCtx.createGain();
+                feedbackGain.gain.value = 0.25; // Gentle feedback
+                
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 800; // Muffle repeats
+
+                delayNode.connect(feedbackGain);
+                feedbackGain.connect(filter);
+                filter.connect(delayNode);
+                
+                delayNode.connect(masterGain);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Global initialization on first user gesture
+        const globalInit = () => initAudio();
+        document.addEventListener('click', globalInit, { once: true });
+        document.addEventListener('touchend', globalInit, { once: true });
+
+        function playStarTone(mag) {
+            initAudio();
+            
+            // Map magnitude to frequency: mag 0 = 300Hz, mag 3 = 700Hz
+            // Linear mapping: freq = 300 + (mag / 3) * 400
+            let clampedMag = Math.max(-1.5, Math.min(mag, 5));
+            let freq = 300 + (clampedMag / 3) * 400;
+            freq = Math.max(200, Math.min(freq, 800)); // Clamp between 200Hz - 800Hz
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'sine'; // Bell-like pure tone
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            const now = audioCtx.currentTime;
+            
+            // Short bell-like envelope
+            // attack 0.01s, decay 0.3s, release 0.5s
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.3, now + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+            gain.connect(delayNode); // Add delay/reverb tail
+
+            osc.start(now);
+            osc.stop(now + 1); // Cleanup
+        }
+
+        // --- Canvas Starfield & Pulse ---
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        let width, height;
+        let stars = [];
+        let pulses = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const numStars = Math.floor((width * height) / 1500); 
+            for (let i = 0; i < numStars; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.5,
+                    alpha: Math.random(),
+                    twinkleSpeed: 0.005 + Math.random() * 0.02,
+                    color: Math.random() > 0.85 ? '#fbbf24' : '#ffffff' // Sprinkle amber stars
+                });
+            }
+        }
+
+        function triggerStarPulse(starData, index, event) {
+            playStarTone(starData.mag);
+            
+            // CSS pulse on card
+            const card = event.currentTarget;
+            card.classList.remove('pulse-anim');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('pulse-anim');
+
+            // Canvas ripple
+            const rect = card.getBoundingClientRect();
+            // Client coords directly map to fixed canvas
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2; 
+
+            pulses.push({
+                x: originX,
+                y: originY,
+                radius: 0,
+                maxRadius: Math.max(width, height) * 1.2,
+                alpha: 1,
+                speed: 12
+            });
+        }
+
+        function drawFrame() {
+            ctx.fillStyle = '#070a13';
+            ctx.fillRect(0, 0, width, height);
+
+            // Draw pulses
+            for (let i = pulses.length - 1; i >= 0; i--) {
+                const p = pulses[i];
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = `rgba(251, 191, 36, ${p.alpha * 0.4})`;
+                ctx.stroke();
+
+                p.radius += p.speed;
+                p.alpha -= p.speed / (p.maxRadius * 0.8); 
+
+                if (p.alpha <= 0) {
+                    pulses.splice(i, 1);
+                }
+            }
+
+            // Draw twinkling stars
+            stars.forEach(s => {
+                s.alpha += s.twinkleSpeed;
+                if (s.alpha > 1) {
+                    s.alpha = 1;
+                    s.twinkleSpeed *= -1;
+                } else if (s.alpha < 0.1) {
+                    s.alpha = 0.1;
+                    s.twinkleSpeed *= -1;
+                }
+
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = s.color;
+                ctx.globalAlpha = s.alpha;
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+
+            requestAnimationFrame(drawFrame);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawFrame();
+    </script>
+</body>
+</html>
